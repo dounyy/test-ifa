@@ -1,0 +1,6 @@
+server:
+  port: 12024
+
+properties:
+  default-code: "0000"
+  max-waiting-customers: 2
