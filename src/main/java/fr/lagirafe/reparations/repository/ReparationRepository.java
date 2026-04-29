@@ -17,4 +17,6 @@ public interface ReparationRepository {
 
     Collection<Reparation> findAll();
 
+    Collection<Reparation> findActiveReparationsByWorkbenchNumber(Integer workbenchNumber);
+
 }

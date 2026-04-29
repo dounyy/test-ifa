@@ -4,13 +4,11 @@ import fr.lagirafe.database.RepositoryWithSequenceNumberMock;
 import fr.lagirafe.reparations.exception.InvalidReparationException;
 import fr.lagirafe.reparations.exception.ReparationAlreadyExistsException;
 import fr.lagirafe.reparations.model.Reparation;
+import fr.lagirafe.reparations.model.ReparationStatus;
 import lombok.NonNull;
 import org.springframework.stereotype.Component;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Objects;
-import java.util.Optional;
+import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
@@ -66,6 +64,15 @@ public class ReparationRepositoryMock implements ReparationRepository, Repositor
     @Override
     public Collection<Reparation> findAll() {
         return new ArrayList<>(reparations);
+    }
+
+    @Override
+    public Collection<Reparation> findActiveReparationsByWorkbenchNumber(Integer workbenchNumber) {
+        return reparations.stream()
+                .filter(reparation -> reparation.getWorkbench() != null)
+                .filter(reparation -> Objects.equals(reparation.getWorkbench().getWorkbenchNumber(), workbenchNumber))
+                .filter(reparation -> ReparationStatus.WAITING.equals(reparation.getStatus()) || ReparationStatus.IN_PROGRESS.equals(reparation.getStatus()))
+                .collect(Collectors.toList());
     }
 
     @Override

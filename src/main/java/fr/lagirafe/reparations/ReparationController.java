@@ -1,14 +1,15 @@
 package fr.lagirafe.reparations;
 
+import fr.lagirafe.reparations.dto.CreateReparationRequest;
+import fr.lagirafe.reparations.dto.CreateReparationResponse;
 import fr.lagirafe.reparations.model.Reparation;
 import fr.lagirafe.reparations.service.ReparationService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 import java.util.Collection;
 
 import static fr.lagirafe.reparations.ReparationController.BASE_URI;
@@ -37,6 +38,13 @@ public class ReparationController {
         Reparation reparation = reparationService.fetchReparation(reparationId);
 
         return ResponseEntity.status(OK).body(reparation);
+    }
+
+    @PostMapping()
+    public ResponseEntity<CreateReparationResponse> createReparation(@RequestBody @Valid CreateReparationRequest reparationRequest) {
+        CreateReparationResponse reparation = reparationService.createReparation(reparationRequest);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(reparation);
     }
 
 }

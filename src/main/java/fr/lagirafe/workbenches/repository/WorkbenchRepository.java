@@ -11,6 +11,8 @@ public interface WorkbenchRepository {
 
     Workbench updateWorkbench(Workbench workbench);
 
+    Collection<Workbench> findOpenWorkbenchesByDeviceTypeCode(String deviceTypeCode);
+
     Collection<Workbench> findAll();
 
     Optional<Workbench> findById(Integer workbenchId);
