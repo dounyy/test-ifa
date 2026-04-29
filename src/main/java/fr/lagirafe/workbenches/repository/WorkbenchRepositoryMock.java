@@ -4,12 +4,10 @@ import fr.lagirafe.database.RepositoryWithSequenceNumberMock;
 import fr.lagirafe.workbenches.exception.InvalidWorkbenchException;
 import fr.lagirafe.workbenches.exception.WorkbenchAlreadyExistsException;
 import fr.lagirafe.workbenches.model.Workbench;
+import fr.lagirafe.workbenches.model.WorkbenchStatus;
 import org.springframework.stereotype.Component;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Objects;
-import java.util.Optional;
+import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
@@ -63,6 +61,14 @@ public class WorkbenchRepositoryMock implements WorkbenchRepository, RepositoryW
     public Collection<Workbench> findWorkbenchByDeviceTypeCode(String deviceTypeCode) {
         return workbenches.stream()
                 .filter(workbench -> workbench.getDeviceTypeCodes().contains(deviceTypeCode))
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public Collection<Workbench> findOpenWorkbenchesByDeviceTypeCode(String deviceTypeCode) {
+        return workbenches.stream()
+                .filter(workbench -> workbench.getDeviceTypeCodes().contains(deviceTypeCode)
+                        && WorkbenchStatus.OPEN.equals(workbench.getStatus()))
                 .collect(Collectors.toList());
     }
 
